@@ -1,0 +1,7 @@
+numpy<2.2
+sounddevice
+faster-whisper
+piper-tts>=1.8.0
+openwakeword
+requests
+pyyaml

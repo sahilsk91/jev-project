@@ -1,0 +1,5 @@
+{"model": "meta/llama-3.2-11b-vision-instruct", "json_ok": "6/6", "action_ok": "3/6", "chat_ok": "1/3", "latency": 2.18}
+{"model": "nvidia/nemotron-3.5-lightning-30b-a3b", "json_ok": "0/6", "action_ok": "0/6", "chat_ok": "0/3", "latency": null}
+{"model": "nvidia/nemotron-nano-3-30b-a3b", "json_ok": "0/6", "action_ok": "0/6", "chat_ok": "0/3", "latency": null}
+{"model": "nvidia/llama-3.1-nemotron-70b-instruct", "json_ok": "0/6", "action_ok": "0/6", "chat_ok": "0/3", "latency": null}
+{"model": "deepseek-ai/deepseek-v4.1-flash", "json_ok": "0/6", "action_ok": "0/6", "chat_ok": "0/3", "latency": null}
