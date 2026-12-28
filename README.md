@@ -74,7 +74,7 @@ cat ~/jev-project/jev/memory.json        # everything she knows about you
 rm ~/jev-project/jev/memory.json         # lobotomy (she'll rebuild it)
 ```
 Tell her: *"remember that I prefer Firefox"* / *"my name is Sahil"* /
-*"call me boss"*, or just talk; the brain appends `MEMORY:` lines when you
+*"call me boss"*, or talk; the brain appends `MEMORY:` lines when you
 state something personal.
 
 ## Tuning
