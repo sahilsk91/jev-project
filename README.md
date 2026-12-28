@@ -1,6 +1,8 @@
-# 🤖 JEV 8.0 — THE HARNESS
+# JEV 8.0: The Harness
 
-A real-life Jarvis for Linux. Press a button, talk like a human, she does shit.
+A voice-controlled assistant for Linux. Press a button, talk like a human, she does the work.
+
+The design rule is that she is deaf unless you press the button. No always-on microphone daemon, no wake word guessing in the background. If the overlay is closed, nothing is listening.
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -72,15 +74,15 @@ cat ~/jev-project/jev/memory.json        # everything she knows about you
 rm ~/jev-project/jev/memory.json         # lobotomy (she'll rebuild it)
 ```
 Tell her: *"remember that I prefer Firefox"* / *"my name is Sahil"* /
-*"call me boss"* — or just talk; the brain appends `MEMORY:` lines when you
+*"call me boss"*, or just talk; the brain appends `MEMORY:` lines when you
 state something personal.
 
 ## Tuning
 Everything lives in `~/jev-project/jev/config.py`:
-- `WEATHER_CITY` — put your city there
-- `VAD_OPEN_P` (0.40) / `SILENCE_S` (0.8) — ear sensitivity
-- `OWNER_NAME` — what she calls you
-- `TTS_ON_ACTIONS` — whether she narrates every action
+- `WEATHER_CITY`, put your city there
+- `VAD_OPEN_P` (0.40) / `SILENCE_S` (0.8), ear sensitivity
+- `OWNER_NAME`, what she calls you
+- `TTS_ON_ACTIONS`, whether she narrates every action
 
 ## Tests
 ```bash
@@ -91,9 +93,14 @@ python test_agent8.py     # full turns: memory → plan → reflex → search
 ## One-time setup (already done on this machine)
 ```bash
 conda activate jev && pip install -r requirements.txt
-echo 'NVIDIA_API_KEY=nvapi-xxxx' > ~/.jev_keys   # ROTATE YOUR KEY — it leaked in chat
+echo 'NVIDIA_API_KEY=nvapi-xxxx' > ~/.jev_keys   # keep this out of the repo
 ./download_models.sh
 ```
 
-> ⚠️ The old always-on `jev-agent` systemd service is **disabled** — JEV is
-> deaf unless you press the button. That's a feature.
+## Honest limits
+
+The brain is an API call, so latency depends on NVIDIA NIM being warm and reachable. Local STT and TTS work offline, but the fallback model and the 63 MB Piper voice are intentionally not committed here. Run `download_models.sh` on the machine that will speak.
+
+`jev/memory.json` is plain text and stores whatever personal facts you tell her. The destructive-command gate asks for a spoken confirmation, but it is a probability score rather than a sandbox. Do not give her credentials or let her loose on a directory you cannot afford to lose.
+
+The old always-on `jev-agent` systemd service is disabled. JEV is deaf unless you press the button. That is the point.
