@@ -34,3 +34,11 @@ graphify-out/
 gitleaks/
 .lv2/
 .vst3/
+
+*.onnx
+*.pt
+*.bin
+*.wav
+jev/models/
+
+jev/memory.json
